@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'categories',
     'transactions',
     'ai_service',
+    'notifications',
 ]
 
 MIDDLEWARE = [
@@ -89,6 +90,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -127,46 +129,57 @@ GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 JAZZMIN_SETTINGS = {
-    'site_title': 'Cashio Admin',
-    'site_header': 'Cashio',
-    'site_brand': 'Cashio',
-    'welcome_sign': 'Cashio boshqaruv paneli',
+    'site_title': 'Cashio',
+    'site_header': 'Cashio Admin',
+    'site_brand': '💰 Cashio',
+    'welcome_sign': 'Cashio boshqaruv paneliga xush kelibsiz',
     'show_sidebar': True,
-    'navigation_expanded': False,
+    'navigation_expanded': True,
     'icons': {
-        'users.User': 'fas fa-users',
-        'categories.Category': 'fas fa-tags',
+        'auth': 'fas fa-users-cog',
+        'users.User': 'fas fa-user-circle',
+        'users.EmailVerification': 'fas fa-envelope-open-text',
+        'categories.Category': 'fas fa-layer-group',
         'transactions.Transaction': 'fas fa-exchange-alt',
+        'notifications.Notification': 'fas fa-bell',
+        'notifications.NotificationRecipient': 'fas fa-user-check',
     },
     'default_icon_parents': 'fas fa-chevron-circle-right',
-    'default_icon_children': 'fas fa-circle',
+    'default_icon_children': 'fas fa-dot-circle',
     'related_modal_active': True,
-    'custom_css': None,
+    'custom_css': 'css/custom_admin.css',
     'custom_js': None,
     'show_ui_builder': False,
+    'changeform_format': 'horizontal_tabs',
+    'order_with_respect_to': [
+        'users',
+        'transactions',
+        'categories',
+        'notifications',
+    ],
 }
 
 JAZZMIN_UI_TWEAKS = {
     'navbar_small_text': False,
-    'footer_small_text': False,
+    'footer_small_text': True,
     'body_small_text': False,
     'brand_small_text': False,
-    'brand_colour': False,
-    'accent': 'accent-primary',
-    'navbar': 'navbar-dark',
+    'brand_colour': 'navbar-success',
+    'accent': 'accent-teal',
+    'navbar': 'navbar-dark navbar-success',
     'no_navbar_border': True,
     'navbar_fixed': True,
     'layout_boxed': False,
     'footer_fixed': False,
-    'sidebar': 'sidebar-dark-primary',
+    'sidebar': 'sidebar-dark-teal',
     'sidebar_nav_small_text': False,
     'sidebar_disable_expand': False,
     'sidebar_nav_child_indent': True,
     'sidebar_nav_compact_style': True,
     'sidebar_nav_legacy_style': False,
-    'sidebar_nav_flat_style': False,
-    'theme': 'default',
-    'dark_mode_theme': None,
+    'sidebar_nav_flat_style': True,
+    'theme': 'darkly',
+    'dark_mode_theme': 'darkly',
     'button_classes': {
         'primary': 'btn-primary',
         'secondary': 'btn-secondary',

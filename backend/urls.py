@@ -13,4 +13,5 @@ urlpatterns = [
     path('api/categories/', include('categories.urls')),
     path('api/transactions/', include('transactions.urls')),
     path('api/ai/', include('ai_service.urls')),
+    path('api/notifications/', include('notifications.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
