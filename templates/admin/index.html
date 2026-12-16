@@ -1,399 +1,96 @@
 {% extends "admin/base_site.html" %}
-{% load i18n %}
 
 {% block content %}
-<div class="cashio-dashboard">
+<div style="padding:4px 0 24px">
 
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-icon users-icon">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.total_users }}</span>
-                <span class="stat-label">Jami foydalanuvchilar</span>
-            </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Jami foydalanuvchilar</div>
+            <div style="font-size:2rem;font-weight:700;color:#111827">{{ stats.total_users }}</div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon active-icon">
-                <i class="fas fa-user-check"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.active_users }}</span>
-                <span class="stat-label">Faol foydalanuvchilar</span>
-            </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Faol</div>
+            <div style="font-size:2rem;font-weight:700;color:#10b981">{{ stats.active_users }}</div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon blocked-icon">
-                <i class="fas fa-user-slash"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.blocked_users }}</span>
-                <span class="stat-label">Bloklangan</span>
-            </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Bloklangan</div>
+            <div style="font-size:2rem;font-weight:700;color:#ef4444">{{ stats.blocked_users }}</div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon today-icon">
-                <i class="fas fa-user-plus"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.today_users }}</span>
-                <span class="stat-label">Bugun qo'shildi</span>
-            </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Bugun qo'shildi</div>
+            <div style="font-size:2rem;font-weight:700;color:#111827">{{ stats.today_users }}</div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon month-icon">
-                <i class="fas fa-calendar-alt"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.month_users }}</span>
-                <span class="stat-label">Bu oy qo'shildi</span>
-            </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Bu oy</div>
+            <div style="font-size:2rem;font-weight:700;color:#111827">{{ stats.month_users }}</div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon transaction-icon">
-                <i class="fas fa-exchange-alt"></i>
-            </div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.total_transactions }}</span>
-                <span class="stat-label">Jami tranzaksiyalar</span>
-            </div>
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px">
+            <div style="font-size:0.75rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Jami tranzaksiyalar</div>
+            <div style="font-size:2rem;font-weight:700;color:#111827">{{ stats.total_transactions }}</div>
         </div>
+
     </div>
 
-    <div class="dashboard-bottom">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
 
-        <div class="top-users-card">
-            <div class="card-title">
-                <i class="fas fa-trophy"></i> Eng faol foydalanuvchilar
-            </div>
-            <table class="users-table">
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
+            <div style="padding:16px 20px;border-bottom:1px solid #f3f4f6;font-size:0.875rem;font-weight:600;color:#111827">Eng faol foydalanuvchilar</div>
+            <table style="width:100%;border-collapse:collapse">
                 <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Email</th>
-                        <th>Ism</th>
-                        <th>Tranzaksiyalar</th>
-                        <th>Balans</th>
-                        <th>Holat</th>
+                    <tr style="background:#f9fafb">
+                        <th style="padding:9px 20px;text-align:left;font-size:0.72rem;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px">#</th>
+                        <th style="padding:9px 20px;text-align:left;font-size:0.72rem;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px">Email</th>
+                        <th style="padding:9px 20px;text-align:left;font-size:0.72rem;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px">Ism</th>
+                        <th style="padding:9px 20px;text-align:right;font-size:0.72rem;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px">Tranzaksiya</th>
+                        <th style="padding:9px 20px;text-align:right;font-size:0.72rem;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px">Balans</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for user in top_users %}
-                    <tr>
-                        <td><span class="rank">{{ forloop.counter }}</span></td>
-                        <td>
-                            <a href="/admin/users/user/{{ user.id }}/change/">
-                                {{ user.email }}
-                            </a>
+                    <tr style="border-bottom:1px solid #f3f4f6">
+                        <td style="padding:11px 20px;color:#9ca3af;font-size:0.84rem">{{ forloop.counter }}</td>
+                        <td style="padding:11px 20px">
+                            <a href="/admin/users/user/{{ user.id }}/change/" style="color:#6366f1;font-size:0.84rem;text-decoration:none;font-weight:500">{{ user.email }}</a>
                         </td>
-                        <td>{{ user.full_name }}</td>
-                        <td><span class="badge-count">{{ user.tx_count }}</span></td>
-                        <td>
-                            {% if user.balance >= 0 %}
-                                <span class="positive">+{{ user.balance|floatformat:0 }}</span>
-                            {% else %}
-                                <span class="negative">{{ user.balance|floatformat:0 }}</span>
-                            {% endif %}
-                        </td>
-                        <td>
-                            {% if user.is_active %}
-                                <span class="status-active">Faol</span>
-                            {% else %}
-                                <span class="status-blocked">Bloklangan</span>
-                            {% endif %}
+                        <td style="padding:11px 20px;color:#374151;font-size:0.84rem">{{ user.full_name }}</td>
+                        <td style="padding:11px 20px;text-align:right;color:#374151;font-size:0.84rem;font-weight:500">{{ user.tx_count }}</td>
+                        <td style="padding:11px 20px;text-align:right;font-size:0.84rem;font-weight:600;color:{% if user.balance >= 0 %}#10b981{% else %}#ef4444{% endif %}">
+                            {% if user.balance >= 0 %}+{% endif %}{{ user.balance|floatformat:0 }}
                         </td>
                     </tr>
                     {% empty %}
-                    <tr>
-                        <td colspan="6" style="text-align:center; color:#999;">
-                            Foydalanuvchilar yo'q
-                        </td>
-                    </tr>
+                    <tr><td colspan="5" style="padding:20px;text-align:center;color:#9ca3af;font-size:0.84rem">Foydalanuvchilar yo'q</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
 
-        <div class="recent-users-card">
-            <div class="card-title">
-                <i class="fas fa-clock"></i> So'nggi ro'yxatdan o'tganlar
-            </div>
-            <ul class="recent-list">
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
+            <div style="padding:16px 20px;border-bottom:1px solid #f3f4f6;font-size:0.875rem;font-weight:600;color:#111827">So'nggi ro'yxatdan o'tganlar</div>
+            <div>
                 {% for user in recent_users %}
-                <li>
-                    <div class="recent-avatar">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #f3f4f6">
+                    <div style="width:34px;height:34px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:600;color:#374151;flex-shrink:0">
                         {{ user.full_name|first|upper }}
                     </div>
-                    <div class="recent-info">
-                        <span class="recent-name">{{ user.full_name }}</span>
-                        <span class="recent-email">{{ user.email }}</span>
+                    <div style="flex:1;min-width:0">
+                        <div style="font-size:0.84rem;font-weight:500;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ user.full_name }}</div>
+                        <div style="font-size:0.76rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ user.email }}</div>
                     </div>
-                    <span class="recent-date">{{ user.created_at|date:"d.m.Y" }}</span>
-                </li>
+                    <div style="font-size:0.76rem;color:#9ca3af;flex-shrink:0">{{ user.created_at|date:"d.m.Y" }}</div>
+                </div>
                 {% empty %}
-                <li style="color:#999; text-align:center;">Foydalanuvchilar yo'q</li>
+                <div style="padding:20px;text-align:center;color:#9ca3af;font-size:0.84rem">Foydalanuvchilar yo'q</div>
                 {% endfor %}
-            </ul>
+            </div>
         </div>
 
     </div>
 </div>
-
-<style>
-.cashio-dashboard {
-    padding: 10px 0;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.stat-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.11);
-}
-
-.stat-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    color: #fff;
-    flex-shrink: 0;
-}
-
-.users-icon      { background: linear-gradient(135deg, #667eea, #764ba2); }
-.active-icon     { background: linear-gradient(135deg, #00b894, #00cec9); }
-.blocked-icon    { background: linear-gradient(135deg, #fd79a8, #e17055); }
-.today-icon      { background: linear-gradient(135deg, #fdcb6e, #e17055); }
-.month-icon      { background: linear-gradient(135deg, #74b9ff, #0984e3); }
-.transaction-icon{ background: linear-gradient(135deg, #55efc4, #00b894); }
-
-.stat-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.stat-value {
-    font-size: 1.9rem;
-    font-weight: 700;
-    color: #2d3748;
-    line-height: 1;
-}
-
-.stat-label {
-    font-size: 0.8rem;
-    color: #718096;
-    margin-top: 4px;
-}
-
-.dashboard-bottom {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 16px;
-}
-
-.top-users-card,
-.recent-users-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-}
-
-.card-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #2d3748;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #f0f4f8;
-}
-
-.card-title i {
-    color: #00b894;
-    margin-right: 8px;
-}
-
-.users-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-}
-
-.users-table thead th {
-    padding: 8px 12px;
-    text-align: left;
-    color: #718096;
-    font-weight: 600;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.users-table tbody td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #f0f4f8;
-    color: #4a5568;
-}
-
-.users-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.users-table tbody tr:hover td {
-    background: #f7fffd;
-}
-
-.users-table a {
-    color: #00b894;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.rank {
-    display: inline-flex;
-    width: 24px;
-    height: 24px;
-    background: #f0f4f8;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #718096;
-}
-
-.badge-count {
-    background: #e6fffa;
-    color: #00b894;
-    padding: 2px 8px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.positive { color: #00b894; font-weight: 600; }
-.negative { color: #e17055; font-weight: 600; }
-
-.status-active {
-    background: #e6fffa;
-    color: #00b894;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.status-blocked {
-    background: #fff5f5;
-    color: #e53e3e;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.recent-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.recent-list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid #f0f4f8;
-}
-
-.recent-list li:last-child {
-    border-bottom: none;
-}
-
-.recent-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #00b894, #00cec9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: 700;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
-.recent-info {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-}
-
-.recent-name {
-    font-weight: 600;
-    color: #2d3748;
-    font-size: 0.875rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.recent-email {
-    font-size: 0.75rem;
-    color: #a0aec0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.recent-date {
-    font-size: 0.75rem;
-    color: #a0aec0;
-    flex-shrink: 0;
-}
-
-@media (max-width: 1200px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    .dashboard-bottom {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
 {% endblock %}

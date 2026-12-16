@@ -1,9 +1,9 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.html import format_html
-from django.db.models import Count, Sum
+from django.db.models import Count, Sum, Value, DecimalField
+from django.db.models.functions import Coalesce
 from .models import User, EmailVerification
-from transactions.models import Transaction
 
 
 @admin.register(User)
@@ -16,21 +16,11 @@ class UserAdmin(BaseUserAdmin):
     actions = ['block_users', 'unblock_users']
 
     fieldsets = (
-        ('Asosiy', {
-            'fields': ('id', 'email', 'password')
-        }),
-        ('Shaxsiy', {
-            'fields': ('full_name',)
-        }),
-        ('Biznes analitikasi', {
-            'fields': ('tranzaksiyalar', 'kirim', 'chiqim', 'balans'),
-        }),
-        ('Ruxsatlar', {
-            'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')
-        }),
-        ('Vaqt', {
-            'fields': ('created_at', 'updated_at', 'last_login')
-        }),
+        ('Asosiy', {'fields': ('id', 'email', 'password')}),
+        ('Shaxsiy', {'fields': ('full_name',)}),
+        ('Analitika', {'fields': ('tranzaksiyalar', 'kirim', 'chiqim', 'balans')}),
+        ('Ruxsatlar', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+        ('Vaqt', {'fields': ('created_at', 'updated_at', 'last_login')}),
     )
 
     add_fieldsets = (
@@ -40,61 +30,51 @@ class UserAdmin(BaseUserAdmin):
         }),
     )
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(
+            _tx_count=Count('transactions'),
+            _income=Coalesce(
+                Sum('transactions__amount', filter=__import__('django.db.models', fromlist=['Q']).Q(transactions__type='income')),
+                Value(0), output_field=DecimalField()
+            ),
+            _expense=Coalesce(
+                Sum('transactions__amount', filter=__import__('django.db.models', fromlist=['Q']).Q(transactions__type='expense')),
+                Value(0), output_field=DecimalField()
+            ),
+        )
+
     def holat(self, obj):
         if obj.is_active:
-            return format_html('<span style="color:#00b894;font-weight:600">✔ Faol</span>')
-        return format_html('<span style="color:#e17055;font-weight:600">✘ Bloklangan</span>')
+            return format_html('<span style="color:#10b981;font-weight:600">● Faol</span>')
+        return format_html('<span style="color:#ef4444;font-weight:600">● Bloklangan</span>')
     holat.short_description = "Holat"
 
-    def _get_income(self, obj):
-        return Transaction.objects.filter(
-            user=obj, type='income'
-        ).aggregate(total=Sum('amount'))['total'] or 0
-
-    def _get_expense(self, obj):
-        return Transaction.objects.filter(
-            user=obj, type='expense'
-        ).aggregate(total=Sum('amount'))['total'] or 0
-
     def tranzaksiyalar(self, obj):
-        count = Transaction.objects.filter(user=obj).count()
-        return format_html(
-            '<span style="background:#e6fffa;color:#00b894;padding:3px 10px;border-radius:20px;font-weight:600">{} ta</span>',
-            count
-        )
+        return format_html('<b>{}</b> ta', obj._tx_count)
     tranzaksiyalar.short_description = "Tranzaksiyalar"
+    tranzaksiyalar.admin_order_field = '_tx_count'
 
     def kirim(self, obj):
-        amount = self._get_income(obj)
-        return format_html(
-            '<span style="color:#00b894;font-weight:600">+{:,.0f} so\'m</span>',
-            amount
-        )
-    kirim.short_description = "Jami kirim"
+        return format_html('<span style="color:#10b981">+{:,.0f}</span>', obj._income)
+    kirim.short_description = "Kirim (so'm)"
 
     def chiqim(self, obj):
-        amount = self._get_expense(obj)
-        return format_html(
-            '<span style="color:#e17055;font-weight:600">-{:,.0f} so\'m</span>',
-            amount
-        )
-    chiqim.short_description = "Jami chiqim"
+        return format_html('<span style="color:#ef4444">−{:,.0f}</span>', obj._expense)
+    chiqim.short_description = "Chiqim (so'm)"
 
     def balans(self, obj):
-        balance = self._get_income(obj) - self._get_expense(obj)
-        color = '#00b894' if balance >= 0 else '#e17055'
-        sign = '+' if balance >= 0 else ''
-        return format_html(
-            '<span style="color:{};font-weight:700;font-size:1rem">{}{:,.0f} so\'m</span>',
-            color, sign, balance
-        )
-    balans.short_description = "Balans"
+        bal = obj._income - obj._expense
+        color = '#10b981' if bal >= 0 else '#ef4444'
+        sign = '+' if bal >= 0 else ''
+        return format_html('<span style="color:{};font-weight:600">{}{:,.0f}</span>', color, sign, bal)
+    balans.short_description = "Balans (so'm)"
+    balans.admin_order_field = None
 
-    @admin.action(description='Tanlangan foydalanuvchilarni bloklash')
+    @admin.action(description='Bloklash')
     def block_users(self, request, queryset):
         queryset.exclude(is_superuser=True).update(is_active=False)
 
-    @admin.action(description='Tanlangan foydalanuvchilarni blokdan chiqarish')
+    @admin.action(description='Blokdan chiqarish')
     def unblock_users(self, request, queryset):
         queryset.update(is_active=True)
 
