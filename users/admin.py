@@ -83,7 +83,5 @@ class UserAdmin(BaseUserAdmin):
         queryset.update(is_active=True)
 
 
-@admin.register(EmailVerification)
-class EmailVerificationAdmin(admin.ModelAdmin):
-    list_display = ['user', 'code', 'created_at', 'expires_at']
-    readonly_fields = ['created_at']
+
+
