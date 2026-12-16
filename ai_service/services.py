@@ -1,4 +1,4 @@
-    import json
+import json
 import google.generativeai as genai
 from django.conf import settings
 from categories.models import Category
