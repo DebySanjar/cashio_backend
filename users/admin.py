@@ -3,12 +3,12 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.html import format_html
 from django.db.models import Count, Sum, Value, DecimalField, Q
 from django.db.models.functions import Coalesce
-from .models import User, EmailVerification
+from .models import User
 
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    list_display = ['email', 'full_name', 'holat', 'tranzaksiyalar', 'balans', 'created_at']
+    list_display = ['email', 'full_name', 'holat', 'created_at']
     list_filter = ['is_active', 'is_staff', 'created_at']
     search_fields = ['email', 'full_name']
     ordering = ['-created_at']
@@ -30,21 +30,6 @@ class UserAdmin(BaseUserAdmin):
         }),
     )
 
-    def get_queryset(self, request):
-        return super().get_queryset(request).annotate(
-            _tx_count=Count('transactions'),
-            _income=Coalesce(
-                Sum('transactions__amount', filter=Q(transactions__type='income')),
-                Value(0),
-                output_field=DecimalField()
-            ),
-            _expense=Coalesce(
-                Sum('transactions__amount', filter=Q(transactions__type='expense')),
-                Value(0),
-                output_field=DecimalField()
-            ),
-        )
-
     def holat(self, obj):
         if obj.is_active:
             return format_html('<span style="color:#10b981;font-weight:600">● Faol</span>')
@@ -52,20 +37,36 @@ class UserAdmin(BaseUserAdmin):
     holat.short_description = "Holat"
 
     def tranzaksiyalar(self, obj):
-        return format_html('<b>{}</b> ta', obj._tx_count)
+        from transactions.models import Transaction
+        count = Transaction.objects.filter(user=obj).count()
+        return format_html('<b>{}</b> ta', count)
     tranzaksiyalar.short_description = "Tranzaksiyalar"
-    tranzaksiyalar.admin_order_field = '_tx_count'
 
     def kirim(self, obj):
-        return format_html('<span style="color:#10b981">+{:,.0f}</span>', obj._income)
+        from transactions.models import Transaction
+        amount = Transaction.objects.filter(
+            user=obj, type='income'
+        ).aggregate(total=Sum('amount'))['total'] or 0
+        return format_html('<span style="color:#10b981">+{:,.0f}</span>', amount)
     kirim.short_description = "Kirim (so'm)"
 
     def chiqim(self, obj):
-        return format_html('<span style="color:#ef4444">-{:,.0f}</span>', obj._expense)
+        from transactions.models import Transaction
+        amount = Transaction.objects.filter(
+            user=obj, type='expense'
+        ).aggregate(total=Sum('amount'))['total'] or 0
+        return format_html('<span style="color:#ef4444">-{:,.0f}</span>', amount)
     chiqim.short_description = "Chiqim (so'm)"
 
     def balans(self, obj):
-        bal = obj._income - obj._expense
+        from transactions.models import Transaction
+        income = Transaction.objects.filter(
+            user=obj, type='income'
+        ).aggregate(total=Sum('amount'))['total'] or 0
+        expense = Transaction.objects.filter(
+            user=obj, type='expense'
+        ).aggregate(total=Sum('amount'))['total'] or 0
+        bal = income - expense
         color = '#10b981' if bal >= 0 else '#ef4444'
         sign = '+' if bal >= 0 else ''
         return format_html(
@@ -81,7 +82,3 @@ class UserAdmin(BaseUserAdmin):
     @admin.action(description='Blokdan chiqarish')
     def unblock_users(self, request, queryset):
         queryset.update(is_active=True)
-
-
-
-

@@ -35,8 +35,6 @@
     font-size: 0.84rem !important;
     font-weight: 500 !important;
     transition: background 0.1s, color 0.1s !important;
-    display: flex !important;
-    align-items: center !important;
 }
 .nav-sidebar .nav-item > .nav-link:hover {
     background: rgba(255,255,255,0.05) !important;
@@ -45,21 +43,6 @@
 .nav-sidebar .nav-item > .nav-link.active {
     background: rgba(255,255,255,0.08) !important;
     color: #fff !important;
-}
-.nav-sidebar .nav-item > .nav-link .nav-icon {
-    color: #4b5563 !important;
-    font-size: 0.9rem !important;
-    width: 18px !important;
-    text-align: center !important;
-    margin-right: 10px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-}
-.nav-sidebar .nav-item > .nav-link:hover .nav-icon,
-.nav-sidebar .nav-item > .nav-link.active .nav-icon {
-    color: #9ca3af !important;
 }
 
 .nav-sidebar .nav-header {
