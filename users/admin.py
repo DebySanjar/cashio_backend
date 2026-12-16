@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.html import format_html
-from django.db.models import Count, Sum, Value, DecimalField
+from django.db.models import Count, Sum, Value, DecimalField, Q
 from django.db.models.functions import Coalesce
 from .models import User, EmailVerification
 
@@ -34,12 +34,14 @@ class UserAdmin(BaseUserAdmin):
         return super().get_queryset(request).annotate(
             _tx_count=Count('transactions'),
             _income=Coalesce(
-                Sum('transactions__amount', filter=__import__('django.db.models', fromlist=['Q']).Q(transactions__type='income')),
-                Value(0), output_field=DecimalField()
+                Sum('transactions__amount', filter=Q(transactions__type='income')),
+                Value(0),
+                output_field=DecimalField()
             ),
             _expense=Coalesce(
-                Sum('transactions__amount', filter=__import__('django.db.models', fromlist=['Q']).Q(transactions__type='expense')),
-                Value(0), output_field=DecimalField()
+                Sum('transactions__amount', filter=Q(transactions__type='expense')),
+                Value(0),
+                output_field=DecimalField()
             ),
         )
 
@@ -59,16 +61,18 @@ class UserAdmin(BaseUserAdmin):
     kirim.short_description = "Kirim (so'm)"
 
     def chiqim(self, obj):
-        return format_html('<span style="color:#ef4444">−{:,.0f}</span>', obj._expense)
+        return format_html('<span style="color:#ef4444">-{:,.0f}</span>', obj._expense)
     chiqim.short_description = "Chiqim (so'm)"
 
     def balans(self, obj):
         bal = obj._income - obj._expense
         color = '#10b981' if bal >= 0 else '#ef4444'
         sign = '+' if bal >= 0 else ''
-        return format_html('<span style="color:{};font-weight:600">{}{:,.0f}</span>', color, sign, bal)
+        return format_html(
+            '<span style="color:{};font-weight:600">{}{:,.0f}</span>',
+            color, sign, bal
+        )
     balans.short_description = "Balans (so'm)"
-    balans.admin_order_field = None
 
     @admin.action(description='Bloklash')
     def block_users(self, request, queryset):

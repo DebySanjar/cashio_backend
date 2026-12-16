@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
 * { font-family: 'Inter', sans-serif !important; }
 
@@ -14,14 +15,16 @@
     color: #fff !important;
     font-weight: 600 !important;
     font-size: 1rem !important;
-    letter-spacing: 0.3px !important;
 }
 
 .sidebar .user-panel {
     border-bottom: 1px solid rgba(255,255,255,0.06) !important;
     padding: 12px 20px !important;
 }
-.sidebar .user-panel .info a { color: #9ca3af !important; font-size: 0.82rem !important; }
+.sidebar .user-panel .info a {
+    color: #9ca3af !important;
+    font-size: 0.82rem !important;
+}
 
 .nav-sidebar .nav-item { padding: 1px 8px !important; }
 
@@ -32,6 +35,8 @@
     font-size: 0.84rem !important;
     font-weight: 500 !important;
     transition: background 0.1s, color 0.1s !important;
+    display: flex !important;
+    align-items: center !important;
 }
 .nav-sidebar .nav-item > .nav-link:hover {
     background: rgba(255,255,255,0.05) !important;
@@ -43,25 +48,42 @@
 }
 .nav-sidebar .nav-item > .nav-link .nav-icon {
     color: #4b5563 !important;
-    font-size: 0.85rem !important;
-    width: 16px !important;
+    font-size: 0.9rem !important;
+    width: 18px !important;
+    text-align: center !important;
     margin-right: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
 }
 .nav-sidebar .nav-item > .nav-link:hover .nav-icon,
-.nav-sidebar .nav-item > .nav-link.active .nav-icon { color: #9ca3af !important; }
+.nav-sidebar .nav-item > .nav-link.active .nav-icon {
+    color: #9ca3af !important;
+}
 
 .nav-sidebar .nav-header {
     color: #374151 !important;
     font-size: 0.68rem !important;
     padding: 12px 20px 4px !important;
     letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
 }
+
+/* Sidebar toggle button */
+.nav-sidebar .nav-link p { flex: 1 !important; }
 
 /* ── NAVBAR ── */
 .main-header.navbar {
     background: #fff !important;
     border-bottom: 1px solid #e5e7eb !important;
     box-shadow: none !important;
+}
+.navbar-nav .nav-link,
+.navbar-nav .nav-link i,
+[data-widget="pushmenu"] i {
+    color: #6b7280 !important;
+    font-size: 1rem !important;
 }
 .main-header .form-control-navbar {
     background: #f9fafb !important;
@@ -75,11 +97,19 @@
     color: #111827 !important;
 }
 .main-header .form-control-navbar::placeholder { color: #9ca3af !important; }
-.main-header .btn-navbar { background: #f9fafb !important; border: 1px solid #e5e7eb !important; color: #6b7280 !important; }
+.main-header .btn-navbar {
+    background: #f9fafb !important;
+    border: 1px solid #e5e7eb !important;
+    color: #6b7280 !important;
+}
 
 /* ── BODY ── */
 .content-wrapper { background: #f8f9fb !important; }
-.content-header h1 { font-size: 1.1rem !important; font-weight: 600 !important; color: #111827 !important; }
+.content-header h1 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+}
 
 /* ── CARDS ── */
 .card {
@@ -127,7 +157,12 @@
     box-shadow: none !important;
 }
 .btn-primary:hover { background: #1f2937 !important; border-color: #1f2937 !important; }
-.btn-secondary { background: #f3f4f6 !important; border-color: #e5e7eb !important; color: #374151 !important; border-radius: 6px !important; }
+.btn-secondary {
+    background: #f3f4f6 !important;
+    border-color: #e5e7eb !important;
+    color: #374151 !important;
+    border-radius: 6px !important;
+}
 .btn-danger { border-radius: 6px !important; }
 
 /* ── FORMS ── */
@@ -152,5 +187,15 @@
 }
 
 /* ── PAGINATION ── */
-.pagination .page-link { border-radius: 5px !important; color: #6366f1 !important; border-color: #e5e7eb !important; margin: 0 1px !important; font-size: 0.84rem !important; }
-.pagination .page-item.active .page-link { background: #111827 !important; border-color: #111827 !important; color: #fff !important; }
+.pagination .page-link {
+    border-radius: 5px !important;
+    color: #6366f1 !important;
+    border-color: #e5e7eb !important;
+    margin: 0 1px !important;
+    font-size: 0.84rem !important;
+}
+.pagination .page-item.active .page-link {
+    background: #111827 !important;
+    border-color: #111827 !important;
+    color: #fff !important;
+}
